@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycling Industry Locations Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS & MarkerCluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation & Filters -->
+        <aside class="sidebar">
+            <header class="brand">
+                <div class="logo-icon">
+                    <i data-lucide="recycle"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>EcoMap Intelligence</h1>
+                    <p>Recycling & Waste Network</p>
+                </div>
+            </header>
+
+            <!-- KPI Stats Grid -->
+            <div class="kpi-grid">
+                <div class="kpi-card total">
+                    <span class="kpi-label">Total Facilities</span>
+                    <span class="kpi-val" id="kpi-total">436</span>
+                </div>
+                <div class="kpi-card cleanaway">
+                    <span class="kpi-label">Cleanaway</span>
+                    <span class="kpi-val" id="kpi-cleanaway">223</span>
+                </div>
+                <div class="kpi-card visy">
+                    <span class="kpi-label">Visy</span>
+                    <span class="kpi-val" id="kpi-visy">156</span>
+                </div>
+                <div class="kpi-card regroup">
+                    <span class="kpi-label">Re.Group</span>
+                    <span class="kpi-val" id="kpi-regroup">57</span>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filter-section">
+                <h3><i data-lucide="filter"></i> Filters</h3>
+                
+                <!-- Search Box -->
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="Search facility, suburb, address...">
+                </div>
+
+                <!-- Company Checkboxes -->
+                <div class="filter-group">
+                    <label class="group-title">Company Provider</label>
+                    <div class="company-toggles">
+                        <label class="toggle-btn cleanaway active">
+                            <input type="checkbox" value="Cleanaway" checked>
+                            <span class="badge-dot cleanaway"></span> Cleanaway
+                        </label>
+                        <label class="toggle-btn visy active">
+                            <input type="checkbox" value="Visy" checked>
+                            <span class="badge-dot visy"></span> Visy
+                        </label>
+                        <label class="toggle-btn regroup active">
+                            <input type="checkbox" value="Re.Group" checked>
+                            <span class="badge-dot regroup"></span> Re.Group
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Operation Type Dropdown -->
+                <div class="filter-group">
+                    <label class="group-title" for="optype-select">Facility Operation Type</label>
+                    <select id="optype-select" class="custom-select">
+                        <option value="ALL">All Operation Types</option>
+                        <option value="Container Return & Depot">Container Return & Depot</option>
+                        <option value="MRF & Sorting Facility">MRF & Sorting Facility</option>
+                        <option value="Glass Processing">Glass Processing</option>
+                        <option value="Liquid & Medical/Specialist Waste">Liquid & Medical/Specialist Waste</option>
+                        <option value="Landfill & Transfer Station">Landfill & Transfer Station</option>
+                        <option value="Automation & Manufacturing">Automation & Manufacturing</option>
+                        <option value="Corporate & Logistics">Corporate & Logistics</option>
+                        <option value="General Operations & Waste Services">General Operations</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filtered Location Results List -->
+            <div class="location-list-header">
+                <span>Matching Sites (<span id="match-count">436</span>)</span>
+            </div>
+            <div class="location-list" id="location-list">
+                <!-- Location item cards rendered dynamically -->
+            </div>
+        </aside>
+
+        <!-- Main Map Container -->
+        <main class="map-view">
+            <div id="map"></div>
+            <div class="map-overlay-controls">
+                <button id="reset-view-btn" class="map-control-btn" title="Reset View">
+                    <i data-lucide="compass"></i> Reset View
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS & MarkerCluster -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
